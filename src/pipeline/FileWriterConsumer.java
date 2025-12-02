@@ -1,4 +1,4 @@
-package java;
+package pipeline;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
@@ -9,22 +9,26 @@ public class FileWriterConsumer implements Runnable {
     private final BlockingQueue<String> queue;
     private final String filePath;
     private final String poisonPill;
+    private final int consumerCount;
 
-    public FileWriterConsumer(BlockingQueue<String> queue, String filePath, String poisonPill) {
+    public FileWriterConsumer(BlockingQueue<String> queue, String filePath, String poisonPill, int consumerCount) {
         this.queue = queue;
         this.filePath = filePath;
         this.poisonPill = poisonPill;
+        this.consumerCount = consumerCount;
     }
 
     @Override
     public void run() {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
-            while (true) {
+            int pillsReceived = 0;
+            while (pillsReceived < consumerCount) {
                 String line = queue.take(); // Blocks if the queue is empty
 
                 // This is the final stage, so when we see the pill, we just stop.
                 if (line.equals(poisonPill)) {
-                    break;
+                    pillsReceived++;
+                    continue; // Continue to consume all pills
                 }
 
                 writer.write(line);

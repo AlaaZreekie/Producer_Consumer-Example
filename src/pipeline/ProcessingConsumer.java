@@ -1,4 +1,4 @@
-package java;
+package pipeline;
 
 import java.util.concurrent.BlockingQueue;
 

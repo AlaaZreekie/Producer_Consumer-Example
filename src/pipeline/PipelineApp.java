@@ -1,4 +1,4 @@
-package java;
+package pipeline;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +29,7 @@ public class PipelineApp {
         }
 
         // 3. Create the Writer thread
-        Thread writerThread = new Thread(new FileWriterConsumer(queue2, OUTPUT_FILE, POISON_PILL));
+        Thread writerThread = new Thread(new FileWriterConsumer(queue2, OUTPUT_FILE, POISON_PILL, NUM_PROCESSING_CONSUMERS));
 
         // Start all threads
         producerThread.start();
